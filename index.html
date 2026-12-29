@@ -392,6 +392,7 @@
       <a href="#about">about</a>
       <a href="#experience">experience</a>
       <a href="#projects">projects</a>
+        <a href="#leadership">leadership</a>
       <a href="#study">study</a>
       <a href="#skills">skills</a>
       <a href="#contact">contact</a>
@@ -406,6 +407,7 @@
       <div class="stamp">
         <div>Based<span>Minneapolis, MN</span></div>
         <div>Education<span>St. Olaf College, Class of 2026</span></div>
+        <div>Now<span>Quality Engineer, Boston Scientific</span></div>
         <div>Focus<span>investment analysis · quantitative research</span></div>
       </div>
     </section>
@@ -415,6 +417,7 @@
       <div class="about">
         <p>My path is aimed at investment analysis. I studied <strong>Quantitative Economics and Computer Science</strong> at St. Olaf because the two together let me actually build and stress-test the models an investment thesis rests on, not just cite someone else's output.</p>
         <p>Along the way that's meant cleaning healthcare data at scale, building dashboards executives actually use, and running independent quantitative research pairing classical forecasting with quantum computing techniques, portfolio optimization included. Each one is the same motion investment analysis runs on: take a messy real-world question and get to a decision-ready answer.</p>
+        <p>Today I'm a Quality Engineer on Boston Scientific's Neuromodulation team, reviewing post-market complaint data and building the tooling to automate that review, and on the side I consult for a local small business on where it should grow next.</p>
       </div>
     </section>
 
@@ -423,21 +426,50 @@
 
       <div class="entry">
         <div>
-          <h3>Data Engineering Associate</h3>
-          <div class="org">Revature, in partnership with Cognizant</div>
-          <p>An intensive data engineering apprenticeship (Python, SQL, PySpark, AWS/cloud concepts) building toward a team capstone: a full patient-visits data pipeline built for a simulated healthcare client, the kind of client Revature/Cognizant places engineers with. Served as Student Infrastructure Lead on a four-person team, building the AWS environment (S3, EMR, IAM) and an Airflow-orchestrated ETL DAG (EMR cluster lookup, S3 sensors, EmrAddStepsOperator, EmrStepSensor).</p>
-          <p>The full pipeline: a web patient-intake form feeds a Kafka producer, a Python consumer lands raw JSON into S3 (valid and rejected paths, with Kafka offsets committed only after a safe write), PySpark cleans and normalizes the data into a star schema (a Visits fact table against Patient, Doctor, Nurse, and Location dimensions), and Snowflake reads the resulting Iceberg tables directly via native metadata refresh rather than a heavy COPY INTO step, with Gold-layer reporting tables auto-refreshing hourly. A SQL validation suite runs automated pre- and post-load audits, null encounter IDs, negative billing amounts, orphaned foreign keys, even a regex check that unmasked SSNs never reach the Silver layer.</p>
-          <p>Power BI dashboards on top surfaced real findings from the dataset: Emergency was both the highest-revenue and highest-volume department, and a single physician accounted for the largest share of billing, exactly the kind of KPI hospital shareholders would actually ask for.</p>
+          <h3>Quality Engineer I (Contract)</h3>
+          <div class="org">Boston Scientific, Neuromodulation &mdash; St. Paul, MN</div>
+          <p>Part of the post-market quality team for Boston Scientific's neuromodulation devices. Runs secondary reviews of similar-complaint reports: screening complaint data in Power BI for trends and patient subpopulations, escalating anything that looks like a real signal, and documenting each review.</p>
+          <p>Building a Python tool that automates that review end to end, reading the team's work-in-progress tracker and monitor list and generating the trend charts and Word reports that reviewers currently assemble by hand.</p>
+        </div>
+        <div class="meta">
+          <span class="tag">Python</span>
+          <span class="tag">Power BI</span>
+          <span class="tag">Post-market surveillance</span>
+          <span class="tag">Complaint trending</span>
+          <span class="tag">Oct 2026 &ndash; present</span>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div>
+          <h3>Data Engineer Associate</h3>
+          <div class="org">Revature &mdash; client placements with Cognizant, then KPMG</div>
+          <p>An intensive data engineering apprenticeship (Python, SQL, PySpark, AWS) after graduation, followed by client placements with Cognizant and then, from September 2026, KPMG. The training capstone was a full patient-visits data pipeline for a simulated healthcare client: as Student Infrastructure Lead on a four-person team, built the path from a web intake form through Kafka, S3 and PySpark into Snowflake, with automated SQL audits before and after every load.</p>
+          <p>Power BI dashboards built for a simulated stakeholder presentation surfaced the findings a hospital's leadership would actually ask for: Emergency was both the highest-revenue and highest-volume department, and a single physician accounted for the largest share of billing.</p>
           <a class="repo-link" href="https://github.com/Vythern/Project-2" target="_blank" rel="noopener">github.com/Vythern/Project-2 &#8594;</a>
         </div>
         <div class="meta">
-          <span class="tag">AWS (S3, EMR, IAM, Glue)</span>
           <span class="tag">PySpark</span>
-          <span class="tag">Kafka</span>
-          <span class="tag">Airflow</span>
-          <span class="tag">Snowflake / Iceberg</span>
+          <span class="tag">SQL</span>
+          <span class="tag">AWS</span>
+          <span class="tag">Snowflake</span>
           <span class="tag">Power BI</span>
-          <span class="tag">May 2026 &ndash; Aug 2026</span>
+          <span class="tag">May 2026 &ndash; Oct 2026</span>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div>
+          <h3>Independent Business Consulting</h3>
+          <div class="org">Independent Consultant &mdash; Slow Burn Candle Co., St. Paul, MN</div>
+          <p>Working with the owner of a local beeswax candle maker on where the business should grow next: a discovery meeting mapping the full operation, analysis of sales data across its channels, and modeling the return on marketing spend. Also built and ran a wholesale outreach campaign to Twin Cities yoga studios and churches, aimed at recurring orders rather than one-off sales.</p>
+        </div>
+        <div class="meta">
+          <span class="tag">Discovery</span>
+          <span class="tag">Sales analysis</span>
+          <span class="tag">Marketing ROI</span>
+          <span class="tag">Wholesale outreach</span>
+          <span class="tag">Aug 2026 &ndash; present</span>
         </div>
       </div>
 
@@ -489,19 +521,6 @@
           <span class="tag">Time-series feature engineering</span>
           <span class="tag">POS data</span>
           <span class="tag">Feb 2025 &ndash; May 2025</span>
-        </div>
-      </div>
-
-      <div class="entry">
-        <div>
-          <h3>Independent Business Consulting</h3>
-          <div class="org">Small business clients, Minnesota</div>
-          <p>Run discovery and data analysis engagements for local small businesses — mapping the full operation, then identifying the highest-leverage place to focus, from production costs to marketing spend to sourcing.</p>
-        </div>
-        <div class="meta">
-          <span class="tag">Discovery</span>
-          <span class="tag">Ops analysis</span>
-          <span class="tag">Client strategy</span>
         </div>
       </div>
 
@@ -626,6 +645,36 @@
         </div>
 
         <p style="color:var(--ink-soft); font-size:15px; max-width:60ch; margin-top:20px;">Traded 15-minute crypto price-threshold windows (e.g. ETH), where the structural flaw eventually surfaced: settlement on the two venues could land after the window closed at slightly different reference points, so occasionally <em>both</em> legs, Kalshi and Polymarket, resolved as a loss simultaneously, a correlated tail event a hedge is supposed to prevent. It was rare, but a single double-loss could erase the gains from many prior profitable trades. Added early-exit logic, closing a position as soon as the live price pair showed a profit instead of holding to settlement, which meaningfully reduced the risk but couldn't eliminate it; the timing was unpredictable by construction. Rather than let one bad settlement wipe out the account, made the call to stop the bot and lock in gains while still ahead.</p>
+      </div>
+    </section>
+
+    <section id="leadership">
+      <p class="label">leadership</p>
+
+      <div class="entry">
+        <div>
+          <h3>IT Help Desk Team Leader (Tier 2)</h3>
+          <div class="org">St. Olaf College, IT Help Desk</div>
+          <p>Led a Tier 2 help desk team, triaging incoming issues and routing each to the right team, and resolved the escalated tickets assigned to the help desk while supporting students and staff directly.</p>
+        </div>
+        <div class="meta">
+          <span class="tag">Team lead</span>
+          <span class="tag">Escalations</span>
+          <span class="tag">Sep 2025 &ndash; Oct 2025</span>
+        </div>
+      </div>
+
+      <div class="entry">
+        <div>
+          <h3>Dance Tech</h3>
+          <div class="org">St. Olaf College, Center for Art and Dance</div>
+          <p>Worked with a crew of technicians and with choreographers to prepare sets, lighting, multimedia, and sound for dance performances.</p>
+        </div>
+        <div class="meta">
+          <span class="tag">Production</span>
+          <span class="tag">Lighting &amp; sound</span>
+          <span class="tag">Sep 2022 &ndash; Oct 2023</span>
+        </div>
       </div>
     </section>
 
