@@ -303,9 +303,21 @@
   }
 
   .pdf-caption a.pdf-open{ color:var(--ink); text-decoration:underline; }
-  /* Phones can't scroll a PDF inside a frame, so show a button to open it instead */
-  @media (max-width:640px){
+  .slide-swipe{
+    display:none; gap:12px; margin-top:16px;
+    overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+  }
+  .slide-swipe img{
+    flex:0 0 92%; width:92%; scroll-snap-align:center;
+    border:1px solid var(--line); background:var(--white);
+    -webkit-user-drag:none; user-select:none;
+  }
+  .swipe-hint{ display:none; }
+  /* Phones and tablets can't scroll a PDF inside a frame: show swipeable slides and a résumé button instead */
+  @media (max-width:640px), (hover:none) and (pointer:coarse){
     .pdf-viewer, .pdf-viewer.small{ display:none; }
+    .slide-swipe{ display:flex; }
+    .swipe-hint{ display:inline; }
     .pdf-caption a.pdf-open{
       display:inline-block; margin-top:12px; padding:12px 16px;
       border:1px solid var(--ink); text-decoration:none; font-size:14px;
@@ -571,7 +583,20 @@
           <p>Ongoing study asking a single empirical question: did early-20th-century crop yield differences on Canadian Indigenous reserves come from treaty-specific agricultural provisions (implements, cattle, and seed grain promised under the Numbered Treaties), or simply from climate and geography? The design compares communities right at treaty boundaries, similar soil and climate, different treaty provisions, to isolate the treaty effect via spatial regression discontinuity.</p>
           <p>Responsible for the Alberta regional dataset (1905&ndash;1929, sourced from digitized Department of Indian Affairs Annual Reports): parsing scanned PDF tables into structured data, merging in Stata, and resolving conflicts against source documents. Along the way, surfaced real data-quality problems that shaped the team's cleaning pipeline &mdash; a 72.6% missing-data gap for 1913&ndash;1922, OCR-driven implausible yield values, and column-naming drift ("Acreage" vs. "Area") breaking naive merges across sheets.</p>
           <iframe class="pdf-viewer" src="files/Treatymaking-and-Indigenous-Agriculture-Presentation.pdf#toolbar=0" title="Treatymaking and Indigenous Agriculture research presentation"></iframe>
-          <p class="pdf-caption">Research presentation &middot; <a class="pdf-open" href="files/Treatymaking-and-Indigenous-Agriculture-Presentation.pdf" target="_blank" rel="noopener">open full screen &#8594;</a></p>
+          <div class="slide-swipe" aria-label="Research presentation slides">
+            <img src="img/slides/slide-01.jpg" alt="Research presentation, slide 1 of 11" loading="lazy">
+            <img src="img/slides/slide-02.jpg" alt="Research presentation, slide 2 of 11" loading="lazy">
+            <img src="img/slides/slide-03.jpg" alt="Research presentation, slide 3 of 11" loading="lazy">
+            <img src="img/slides/slide-04.jpg" alt="Research presentation, slide 4 of 11" loading="lazy">
+            <img src="img/slides/slide-05.jpg" alt="Research presentation, slide 5 of 11" loading="lazy">
+            <img src="img/slides/slide-06.jpg" alt="Research presentation, slide 6 of 11" loading="lazy">
+            <img src="img/slides/slide-07.jpg" alt="Research presentation, slide 7 of 11" loading="lazy">
+            <img src="img/slides/slide-08.jpg" alt="Research presentation, slide 8 of 11" loading="lazy">
+            <img src="img/slides/slide-09.jpg" alt="Research presentation, slide 9 of 11" loading="lazy">
+            <img src="img/slides/slide-10.jpg" alt="Research presentation, slide 10 of 11" loading="lazy">
+            <img src="img/slides/slide-11.jpg" alt="Research presentation, slide 11 of 11" loading="lazy">
+          </div>
+          <p class="pdf-caption">Research presentation — view only<span class="swipe-hint"> &middot; swipe for more slides</span></p>
         </div>
         <div class="meta">
           <span class="tag">Stata</span>
