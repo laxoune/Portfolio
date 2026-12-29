@@ -313,11 +313,13 @@
     -webkit-user-drag:none; user-select:none;
   }
   .swipe-hint{ display:none; }
+  .swipe-only{ display:none; }
   /* Phones and tablets can't scroll a PDF inside a frame: show swipeable slides and a résumé button instead */
   @media (max-width:640px), (hover:none) and (pointer:coarse){
     .pdf-viewer, .pdf-viewer.small{ display:none; }
     .slide-swipe{ display:flex; }
     .swipe-hint{ display:inline; }
+    .swipe-only{ display:block; }
     .pdf-caption a.pdf-open{
       display:inline-block; margin-top:12px; padding:12px 16px;
       border:1px solid var(--ink); text-decoration:none; font-size:14px;
@@ -789,7 +791,11 @@
         <a href="https://github.com/laxoune" target="_blank" rel="noopener">github.com/laxoune</a>
       </div>
       <iframe class="pdf-viewer small" src="files/Alexander-Dagher-Resume.pdf" title="Alexander Dagher résumé"></iframe>
-      <p class="pdf-caption"><a class="pdf-open" href="files/Alexander-Dagher-Resume.pdf" target="_blank" rel="noopener">Open résumé full screen &#8594;</a></p>
+      <div class="slide-swipe resume-swipe" aria-label="Résumé pages">
+        <img src="img/resume/resume-1.jpg" alt="Alexander Dagher résumé, page 1 of 2" loading="lazy">
+        <img src="img/resume/resume-2.jpg" alt="Alexander Dagher résumé, page 2 of 2" loading="lazy">
+      </div>
+      <p class="pdf-caption swipe-only">Résumé<span class="swipe-hint"> &middot; swipe for page 2</span></p>
     </section>
 
     <footer>
